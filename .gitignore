@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# payload
+/payload-types.ts
+/app/(payload)/admin/importMap.js
+
+# uploaded media (runtime content, not source)
+/media
+
+# IDE
+.idea/
+.vscode/

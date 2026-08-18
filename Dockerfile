@@ -14,6 +14,9 @@ RUN pnpm install --frozen-lockfile
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# The Next.js public directory is optional, but the runner stage copies it so
+# future static assets are included without requiring another Dockerfile change.
+RUN mkdir -p public
 
 ENV NEXT_TELEMETRY_DISABLED=1
 # Build-time-only placeholders so payload.config.ts can load without a live

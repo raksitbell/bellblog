@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-white: #ffffff;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f2f2f2;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+  --color-black: #000000;
+
+  --background: var(--color-white);
+  --surface: var(--color-gray-50);
+  --card: var(--color-white);
+  --foreground: var(--color-gray-900);
+  --muted: var(--color-gray-500);
+  --border: var(--color-gray-200);
+  --accent-bg: var(--color-black);
+  --accent-fg: var(--color-white);
+}
+
+.dark {
+  --background: var(--color-black);
+  --surface: var(--color-gray-900);
+  --card: var(--color-gray-800);
+  --foreground: var(--color-gray-50);
+  --muted: var(--color-gray-400);
+  --border: var(--color-gray-800);
+  --accent-bg: var(--color-white);
+  --accent-fg: var(--color-black);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent-bg: var(--accent-bg);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-jetbrains-mono, ui-monospace, monospace);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
